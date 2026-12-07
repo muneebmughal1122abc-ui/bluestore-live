@@ -39,19 +39,23 @@ function CategoriesContent() {
   };
 
   return (
-    <main className="container">
-      <h1>Browse by Category</h1>
-      <p>Select a category button below to view matching products.</p>
+    <main className="container bluestore-page">
+      <div className="bluestore-page-head">
+        <h1 className="bluestore-page-title">Browse by Category</h1>
+        <p className="bluestore-page-sub">
+          Select a category pill below to view matching products.
+        </p>
+      </div>
 
-      <div className="cat-pills-row" role="tablist" aria-label="Categories">
+      <div className="bluestore-pills-wrap" role="tablist" aria-label="Categories">
         {CATEGORIES.map((category) => {
-          const isActive = selectedCategory === category;
+          const active = selectedCategory === category;
           return (
             <button
               key={category}
               type="button"
               onClick={() => setSelectedCategory(category)}
-              className={`cat-pill-btn ${isActive ? "is-selected" : ""}`}
+              className={`bluestore-pill ${active ? "is-active" : ""}`}
             >
               {category}
             </button>
@@ -59,16 +63,16 @@ function CategoriesContent() {
         })}
       </div>
 
-      <p className="cat-count-text">
-        Showing <strong>{filteredProducts.length}</strong>{" "}
+      <p className="bluestore-result-count">
+        Showing <span>{filteredProducts.length}</span>{" "}
         {filteredProducts.length === 1 ? "product" : "products"} in{" "}
-        <strong>{selectedCategory}</strong>
+        <span>{selectedCategory}</span>
       </p>
 
       {filteredProducts.length === 0 ? (
         <div className="empty-box">
           <h3>No products in {selectedCategory}</h3>
-          <p>Try choosing another category pill above.</p>
+          <p>Pick another category pill above to explore items.</p>
         </div>
       ) : (
         <div className="products-grid">
