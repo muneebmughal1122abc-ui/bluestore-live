@@ -1064,4 +1064,49 @@ main button:hover {
   background: linear-gradient(135deg, #3b82f6, #06b6d4) !important;
   border-color: transparent !important;
   color: #ffffff !important;
+}/* ================= CATEGORY & BRAND FILTER BAR FIX ================= */
+main > .container > div:has(> button),
+main > div > div:has(> button),
+main h1 + p + div {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 10px !important;
+  margin: 16px 0 20px !important;
+}
+
+main button:not(.pd-qty-step):not(.pd-primary-btn):not(.pd-secondary-btn):not(.card-add-btn):not(.theme-btn):not(.three-dot-btn):not(.dropdown-item) {
+  all: unset;
+  box-sizing: border-box !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 8px 16px !important;
+  border-radius: 999px !important;
+  font-size: 0.86rem !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  letter-spacing: -0.01em !important;
+  cursor: pointer !important;
+  color: var(--text, #0f172a) !important;
+  background: var(--surface, rgba(255, 255, 255, 0.88)) !important;
+  border: 1px solid var(--border, rgba(15, 23, 42, 0.14)) !important;
+  backdrop-filter: blur(12px) !important;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08) !important;
+  transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease !important;
+}
+
+main button:not(.pd-qty-step):not(.pd-primary-btn):not(.pd-secondary-btn):not(.card-add-btn):not(.theme-btn):not(.three-dot-btn):not(.dropdown-item):hover {
+  transform: translateY(-2px) !important;
+  border-color: var(--accent, #3b82f6) !important;
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.22) !important;
+}
+
+main button.active:not(.pd-qty-step):not(.pd-primary-btn):not(.pd-secondary-btn):not(.card-add-btn),
+main button[aria-pressed="true"]:not(.pd-qty-step):not(.pd-primary-btn):not(.pd-secondary-btn):not(.card-add-btn),
+main button[data-active="true"]:not(.pd-qty-step):not(.pd-primary-btn):not(.pd-secondary-btn):not(.card-add-btn) {
+  background: linear-gradient(135deg, #3b82f6, #06b6d4) !important;
+  border-color: transparent !important;
+  color: #ffffff !important;
+  box-shadow: 0 8px 22px rgba(37, 99, 235, 0.36) !important;
 }
