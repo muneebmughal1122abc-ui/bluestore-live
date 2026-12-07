@@ -2,18 +2,23 @@
 
 import React, { useState, useRef, useEffect } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { useApp } from "@/context/AppContext";
 
 export default function Navbar() {
-  const pathname = usePathname();
   const app = useApp() || {};
   const [menuOpen, setMenuOpen] = useState(false);
+  const [currentPath, setCurrentPath] = useState("/");
   const menuRef = useRef(null);
 
   const rawCart = app.cartCount ?? app.cart?.length ?? 0;
   const cartCount = typeof rawCart === "object" ? 0 : Number(rawCart) || 0;
   const theme = app.theme || "light";
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      setCurrentPath(window.location.pathname || "/");
+    }
+  }, []);
 
   const handleToggleTheme = () => {
     if (typeof app.toggleTheme === "function") {
@@ -68,19 +73,22 @@ export default function Navbar() {
         <nav className="nav-links" aria-label="Main Navigation">
           <Link
             href="/"
-            className={`nav-link ${pathname === "/" ? "active" : ""}`}
+            className={`nav-link ${currentPath === "/" ? "active" : ""}`}
+            onClick={() => setCurrentPath("/")}
           >
             Home
           </Link>
           <Link
             href="/brands"
-            className={`nav-link ${pathname?.startsWith("/brands") ? "active" : ""}`}
+            className={`nav-link ${currentPath.startsWith("/brands") ? "active" : ""}`}
+            onClick={() => setCurrentPath("/brands")}
           >
             Brands
           </Link>
           <Link
             href="/categories"
-            className={`nav-link ${pathname?.startsWith("/categories") ? "active" : ""}`}
+            className={`nav-link ${currentPath.startsWith("/categories") ? "active" : ""}`}
+            onClick={() => setCurrentPath("/categories")}
           >
             Categories
           </Link>
@@ -92,7 +100,6 @@ export default function Navbar() {
             {theme === "dark" ? "Light Mode" : "Dark Mode"}
           </button>
 
-          {/* 3-Dot Action Menu */}
           <div className="more-menu-wrap" ref={menuRef}>
             <button
               type="button"
@@ -119,7 +126,10 @@ export default function Navbar() {
                   href="/"
                   className="dropdown-item"
                   role="menuitem"
-                  onClick={() => setMenuOpen(false)}
+                  onClick={() => {
+                    setCurrentPath("/");
+                    setMenuOpen(false);
+                  }}
                 >
                   All Products
                 </Link>
@@ -127,7 +137,10 @@ export default function Navbar() {
                   href="/brands"
                   className="dropdown-item"
                   role="menuitem"
-                  onClick={() => setMenuOpen(false)}
+                  onClick={() => {
+                    setCurrentPath("/brands");
+                    setMenuOpen(false);
+                  }}
                 >
                   Explore Brands
                 </Link>
@@ -135,7 +148,10 @@ export default function Navbar() {
                   href="/categories"
                   className="dropdown-item"
                   role="menuitem"
-                  onClick={() => setMenuOpen(false)}
+                  onClick={() => {
+                    setCurrentPath("/categories");
+                    setMenuOpen(false);
+                  }}
                 >
                   Browse Categories
                 </Link>
