@@ -912,4 +912,51 @@ footer {
 
 .cat-count-text strong {
   color: var(--text);
+}/* ================= UNIVERSAL BRAND & CATEGORY PILLS ================= */
+main h1 + p + div,
+main > .container > div:first-of-type,
+.brands-filter,
+.categories-filter,
+.brand-buttons,
+.category-buttons,
+.filter-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 18px 0 18px;
+}
+
+main button:not(.pd-qty-step):not(.pd-primary-btn):not(.pd-secondary-btn):not(.card-add-btn):not(.theme-btn):not(.three-dot-btn):not(.dropdown-item) {
+  appearance: none;
+  -webkit-appearance: none;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 9px 18px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 6px 18px rgba(2, 8, 23, 0.08);
+  transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+
+main button:not(.pd-qty-step):not(.pd-primary-btn):not(.pd-secondary-btn):not(.card-add-btn):not(.theme-btn):not(.three-dot-btn):not(.dropdown-item):hover {
+  border-color: var(--border-glow);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(37, 99, 235, 0.22);
+}
+
+main button.active:not(.pd-qty-step):not(.pd-primary-btn):not(.pd-secondary-btn):not(.card-add-btn),
+main button.is-selected:not(.pd-qty-step):not(.pd-primary-btn):not(.pd-secondary-btn):not(.card-add-btn),
+main button[aria-pressed="true"]:not(.pd-qty-step):not(.pd-primary-btn):not(.pd-secondary-btn):not(.card-add-btn),
+main button[data-active="true"]:not(.pd-qty-step):not(.pd-primary-btn):not(.pd-secondary-btn):not(.card-add-btn),
+main button[aria-selected="true"]:not(.pd-qty-step):not(.pd-primary-btn):not(.pd-secondary-btn):not(.card-add-btn) {
+  border-color: transparent;
+  background: linear-gradient(135deg, var(--accent), var(--accent-cyan));
+  color: #ffffff;
+  box-shadow: 0 10px 26px rgba(37, 99, 235, 0.38);
 }
