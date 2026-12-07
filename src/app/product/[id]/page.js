@@ -1,19 +1,21 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, use } from "react";
 import Link from "next/link";
-import { useParams } from "next/navigation";
 import { products } from "@/data/products";
 import { useApp } from "@/context/AppContext";
 
-export default function ProductDetailPage() {
-  const params = useParams();
+export const dynamic = "force-dynamic";
+
+export default function ProductDetailPage({ params }) {
+  const resolvedParams = use(params);
+  const productId = resolvedParams?.id;
   const app = useApp() || {};
   const [qty, setQty] = useState(1);
   const [addedFeedback, setAddedFeedback] = useState(false);
 
   const product = (products || []).find(
-    (item) => String(item.id ?? item._id ?? item.slug) === String(params?.id)
+    (item) => String(item.id ?? item._id ?? item.slug) === String(productId)
   );
 
   if (!product) {
