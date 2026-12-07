@@ -7,21 +7,16 @@ import { useApp } from "@/context/AppContext";
 export default function Navbar() {
   const app = useApp() || {};
   const [menuOpen, setMenuOpen] = useState(false);
-  const [activeRoute, setActiveRoute] = useState("/");
   const menuRef = useRef(null);
 
   const rawCart = app.cartCount ?? app.cart?.length ?? 0;
   const cartCount = typeof rawCart === "object" ? 0 : Number(rawCart) || 0;
   const theme = app.theme || "light";
 
-  useEffect(() => {
-    setActiveRoute(window.location.pathname || "/");
-  }, []);
-
   const handleToggleTheme = () => {
     if (typeof app.toggleTheme === "function") {
       app.toggleTheme();
-    } else {
+    } else if (typeof document !== "undefined") {
       const root = document.documentElement;
       const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
       root.setAttribute("data-theme", next);
@@ -69,25 +64,13 @@ export default function Navbar() {
         </Link>
 
         <nav className="nav-links" aria-label="Main Navigation">
-          <Link
-            href="/"
-            className={`nav-link ${activeRoute === "/" ? "active" : ""}`}
-            onClick={() => setActiveRoute("/")}
-          >
+          <Link href="/" className="nav-link">
             Home
           </Link>
-          <Link
-            href="/brands"
-            className={`nav-link ${activeRoute.startsWith("/brands") ? "active" : ""}`}
-            onClick={() => setActiveRoute("/brands")}
-          >
+          <Link href="/brands" className="nav-link">
             Brands
           </Link>
-          <Link
-            href="/categories"
-            className={`nav-link ${activeRoute.startsWith("/categories") ? "active" : ""}`}
-            onClick={() => setActiveRoute("/categories")}
-          >
+          <Link href="/categories" className="nav-link">
             Categories
           </Link>
         </nav>
@@ -124,10 +107,7 @@ export default function Navbar() {
                   href="/"
                   className="dropdown-item"
                   role="menuitem"
-                  onClick={() => {
-                    setActiveRoute("/");
-                    setMenuOpen(false);
-                  }}
+                  onClick={() => setMenuOpen(false)}
                 >
                   All Products
                 </Link>
@@ -135,10 +115,7 @@ export default function Navbar() {
                   href="/brands"
                   className="dropdown-item"
                   role="menuitem"
-                  onClick={() => {
-                    setActiveRoute("/brands");
-                    setMenuOpen(false);
-                  }}
+                  onClick={() => setMenuOpen(false)}
                 >
                   Explore Brands
                 </Link>
@@ -146,10 +123,7 @@ export default function Navbar() {
                   href="/categories"
                   className="dropdown-item"
                   role="menuitem"
-                  onClick={() => {
-                    setActiveRoute("/categories");
-                    setMenuOpen(false);
-                  }}
+                  onClick={() => setMenuOpen(false)}
                 >
                   Browse Categories
                 </Link>
