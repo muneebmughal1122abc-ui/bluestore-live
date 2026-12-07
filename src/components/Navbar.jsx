@@ -7,7 +7,7 @@ import { useApp } from "@/context/AppContext";
 export default function Navbar() {
   const app = useApp() || {};
   const [menuOpen, setMenuOpen] = useState(false);
-  const [currentPath, setCurrentPath] = useState("/");
+  const [activeRoute, setActiveRoute] = useState("/");
   const menuRef = useRef(null);
 
   const rawCart = app.cartCount ?? app.cart?.length ?? 0;
@@ -15,15 +15,13 @@ export default function Navbar() {
   const theme = app.theme || "light";
 
   useEffect(() => {
-    if (typeof window !== "undefined") {
-      setCurrentPath(window.location.pathname || "/");
-    }
+    setActiveRoute(window.location.pathname || "/");
   }, []);
 
   const handleToggleTheme = () => {
     if (typeof app.toggleTheme === "function") {
       app.toggleTheme();
-    } else if (typeof document !== "undefined") {
+    } else {
       const root = document.documentElement;
       const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
       root.setAttribute("data-theme", next);
@@ -73,22 +71,22 @@ export default function Navbar() {
         <nav className="nav-links" aria-label="Main Navigation">
           <Link
             href="/"
-            className={`nav-link ${currentPath === "/" ? "active" : ""}`}
-            onClick={() => setCurrentPath("/")}
+            className={`nav-link ${activeRoute === "/" ? "active" : ""}`}
+            onClick={() => setActiveRoute("/")}
           >
             Home
           </Link>
           <Link
             href="/brands"
-            className={`nav-link ${currentPath.startsWith("/brands") ? "active" : ""}`}
-            onClick={() => setCurrentPath("/brands")}
+            className={`nav-link ${activeRoute.startsWith("/brands") ? "active" : ""}`}
+            onClick={() => setActiveRoute("/brands")}
           >
             Brands
           </Link>
           <Link
             href="/categories"
-            className={`nav-link ${currentPath.startsWith("/categories") ? "active" : ""}`}
-            onClick={() => setCurrentPath("/categories")}
+            className={`nav-link ${activeRoute.startsWith("/categories") ? "active" : ""}`}
+            onClick={() => setActiveRoute("/categories")}
           >
             Categories
           </Link>
@@ -127,7 +125,7 @@ export default function Navbar() {
                   className="dropdown-item"
                   role="menuitem"
                   onClick={() => {
-                    setCurrentPath("/");
+                    setActiveRoute("/");
                     setMenuOpen(false);
                   }}
                 >
@@ -138,7 +136,7 @@ export default function Navbar() {
                   className="dropdown-item"
                   role="menuitem"
                   onClick={() => {
-                    setCurrentPath("/brands");
+                    setActiveRoute("/brands");
                     setMenuOpen(false);
                   }}
                 >
@@ -149,7 +147,7 @@ export default function Navbar() {
                   className="dropdown-item"
                   role="menuitem"
                   onClick={() => {
-                    setCurrentPath("/categories");
+                    setActiveRoute("/categories");
                     setMenuOpen(false);
                   }}
                 >
