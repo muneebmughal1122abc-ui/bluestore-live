@@ -6,128 +6,145 @@ import { useParams } from "next/navigation";
 import { products } from "@/data/products";
 import { useApp } from "@/context/AppContext";
 
-export default function ProductDetailsPage() {
+export default function ProductDetailPage() {
   const params = useParams();
   const app = useApp() || {};
   const [qty, setQty] = useState(1);
-  const [addedMsg, setAddedMsg] = useState(false);
+  const [addedFeedback, setAddedFeedback] = useState(false);
 
   const product = (products || []).find(
-    (p) => String(p.id ?? p._id ?? p.slug) === String(params?.id)
+    (item) => String(item.id ?? item._id ?? item.slug) === String(params?.id)
   );
 
   if (!product) {
     return (
       <main className="container">
         <div className="empty-box">
-          <h2>Product not found</h2>
-          <Link href="/" className="pd-buy-btn">
-            Back to Store
+          <h2>Product Not Found</h2>
+          <p>The item you are looking for is not available right now.</p>
+          <Link href="/" className="pd-primary-btn">
+            Back to Storefront
           </Link>
         </div>
       </main>
     );
   }
 
-  const title = product.name || product.title;
+  const title = product.name || product.title || "Product";
   const brand = product.brand || "BlueStore";
-  const category = product.category || "Tech";
+  const category = product.category || "Electronics";
   const price = Number(product.price || 0).toFixed(2);
-  const image = product.image || product.thumbnail;
+  const image = product.image || product.thumbnail || "/placeholder.png";
+  const description =
+    product.description ||
+    "Precision-built hardware crafted for high performance, clean aesthetics, and daily reliability.";
   const specs = product.specs || product.specifications || {};
 
-  const handleAddToCart = () => {
-    for (let i = 0; i < qty; i++) {
+  const pushToCart = (count) => {
+    for (let i = 0; i < count; i += 1) {
       if (typeof app.addToCart === "function") {
         app.addToCart(product);
       } else if (typeof app.setCart === "function") {
         app.setCart((prev = []) => [...prev, product]);
       }
     }
-    setAddedMsg(true);
-    setTimeout(() => setAddedMsg(false), 1800);
+    setAddedFeedback(true);
+    setTimeout(() => setAddedFeedback(false), 1800);
   };
 
   return (
     <main className="container">
-      <div className="pd-breadcrumb">
+      <nav className="pd-breadcrumb" aria-label="Breadcrumb">
         <Link href="/">Home</Link>
         <span>/</span>
-        <Link href="/categories">{category}</Link>
+        <Link href="/brands">{brand}</Link>
         <span>/</span>
         <span className="current">{title}</span>
-      </div>
+      </nav>
 
-      {/* Left Details + Right Image Split Grid */}
-      <section className="pd-showcase">
-        {/* LEFT SIDE: Details, Actions & Specs */}
-        <div className="pd-info">
-          <div className="pd-badges">
-            <span className="pd-brand-pill">{brand}</span>
-            <span className="pd-cat-pill">{category}</span>
-            <span className="pd-stock-pill">● In Stock</span>
+      <section className="pd-card-shell">
+        <div className="pd-grid">
+          {/* LEFT COLUMN: Product Visual */}
+          <div className="pd-visual-col">
+            <div className="pd-visual-box">
+              <span className="pd-floating-cat">{category}</span>
+              <img src={image} alt={title} />
+            </div>
           </div>
 
-          <h1 className="pd-title">{title}</h1>
-
-          <div className="pd-price-row">
-            <span className="pd-price">${price}</span>
-            <span className="pd-tax-note">Free Express Shipping</span>
-          </div>
-
-          <p className="pd-description">{product.description}</p>
-
-          {/* Quantity & Action Buttons */}
-          <div className="pd-controls">
-            <div className="pd-qty-box">
-              <button
-                type="button"
-                className="pd-qty-btn"
-                onClick={() => setQty((q) => Math.max(1, q - 1))}
-              >
-                −
-              </button>
-              <span className="pd-qty-val">{qty}</span>
-              <button
-                type="button"
-                className="pd-qty-btn"
-                onClick={() => setQty((q) => q + 1)}
-              >
-                +
-              </button>
+          {/* RIGHT COLUMN: Product Info, Controls & Specs */}
+          <div className="pd-details-col">
+            <div className="pd-tag-row">
+              <span className="pd-brand-badge">{brand}</span>
+              <span className="pd-stock-badge">● In Stock & Ready</span>
             </div>
 
-            <button type="button" className="pd-cart-btn" onClick={handleAddToCart}>
-              {addedMsg ? "✓ Added to Cart" : "Add to Cart"}
-            </button>
+            <h1 className="pd-heading">{title}</h1>
 
-            <button type="button" className="pd-buy-btn" onClick={handleAddToCart}>
-              Buy Now
-            </button>
-          </div>
+            <div className="pd-price-block">
+              <span className="pd-amount">${price}</span>
+              <span className="pd-shipping-pill">Fast Delivery</span>
+            </div>
 
-          {/* Specifications Grid */}
-          {Object.keys(specs).length > 0 && (
-            <div className="pd-specs-card">
-              <h2 className="pd-specs-heading">Technical Specifications</h2>
-              <div className="pd-specs-grid">
-                {Object.entries(specs).map(([key, val]) => (
-                  <div key={key} className="pd-spec-item">
-                    <span className="pd-spec-key">
-                      {key.replace(/([A-Z])/g, " $1").trim()}
-                    </span>
-                    <span className="pd-spec-val">{String(val)}</span>
-                  </div>
-                ))}
+            <p className="pd-copy">{description}</p>
+
+            <div className="pd-action-row">
+              <div className="pd-qty-pill">
+                <button
+                  type="button"
+                  className="pd-qty-step"
+                  aria-label="Decrease quantity"
+                  onClick={() => setQty((prev) => Math.max(1, prev - 1))}
+                >
+                  −
+                </button>
+                <span className="pd-qty-number">{qty}</span>
+                <button
+                  type="button"
+                  className="pd-qty-step"
+                  aria-label="Increase quantity"
+                  onClick={() => setQty((prev) => prev + 1)}
+                >
+                  +
+                </button>
               </div>
-            </div>
-          )}
-        </div>
 
-        {/* RIGHT SIDE: Sticky Product Image Frame */}
-        <div className="pd-media-col">
-          <div className="pd-image-frame">
-            <img src={image} alt={title} />
+              <button
+                type="button"
+                className="pd-primary-btn"
+                onClick={() => pushToCart(qty)}
+              >
+                {addedFeedback ? "✓ Added to Cart" : "Add to Cart"}
+              </button>
+
+              <button
+                type="button"
+                className="pd-secondary-btn"
+                onClick={() => pushToCart(qty)}
+              >
+                Buy Now
+              </button>
+            </div>
+
+            {Object.keys(specs).length > 0 && (
+              <div className="pd-specs-panel">
+                <div className="pd-specs-top">
+                  <h3>Specifications</h3>
+                  <span>{Object.keys(specs).length} Highlights</span>
+                </div>
+
+                <div className="pd-specs-list">
+                  {Object.entries(specs).map(([key, value]) => (
+                    <div key={key} className="pd-spec-tile">
+                      <span className="pd-spec-label">
+                        {key.replace(/([A-Z])/g, " $1").trim()}
+                      </span>
+                      <strong className="pd-spec-value">{String(value)}</strong>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
         </div>
       </section>
