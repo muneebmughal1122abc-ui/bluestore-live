@@ -16,7 +16,7 @@
 [data-theme="light"] {
   --bg-top: #f3f7ff;
   --bg-bottom: #e2ecff;
-  --surface: rgba(255, 255, 255, 0.88);
+  --surface: rgba(255, 255, 255, 0.9);
   --surface-hover: rgba(255, 255, 255, 0.99);
   --panel: rgba(255, 255, 255, 0.96);
   --text: #0f172a;
@@ -226,7 +226,7 @@ body {
   color: #f87171;
 }
 
-/* ================= MAIN & FILTERS ================= */
+/* ================= MAIN & CATEGORIES FILTER BAR ================= */
 main {
   padding: 36px 0 72px;
 }
@@ -241,43 +241,109 @@ h1 {
 
 main > .container > p,
 section > p {
-  margin: 0 0 22px;
+  margin: 0 0 18px;
   color: var(--muted);
   font-size: 0.98rem;
   line-height: 1.55;
 }
 
+/* Sab Categories & Brands Pills / Buttons */
 .brand-filters,
 .filter-bar,
-.brands-list {
+.brands-list,
+.categories-list,
+.category-pills,
+.brand-pills,
+.filter-pills,
+.category-bar,
+.brand-bar {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin: 18px 0 16px;
+  margin: 18px 0 20px;
 }
 
 .brand-filters button,
 .filter-bar button,
-.brands-list button {
+.brands-list button,
+.categories-list button,
+.category-pills button,
+.brand-pills button,
+.filter-pills button,
+.category-bar button,
+.brand-bar button,
+.category-pill,
+.brand-pill,
+.filter-pill,
+.category-pills a,
+.categories-list a,
+.brand-pills a,
+.brands-list a {
   appearance: none;
+  text-decoration: none;
   border: 1px solid var(--border);
   background: var(--surface);
   color: var(--text);
   border-radius: 999px;
-  padding: 8px 16px;
+  padding: 9px 18px;
   font-size: 0.88rem;
-  font-weight: 600;
+  font-weight: 700;
+  letter-spacing: -0.01em;
   cursor: pointer;
-  transition: all 0.18s ease;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 6px 18px rgba(2, 8, 23, 0.08);
+  transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
 }
 
 .brand-filters button:hover,
 .filter-bar button:hover,
-.brands-list button:hover {
+.brands-list button:hover,
+.categories-list button:hover,
+.category-pills button:hover,
+.brand-pills button:hover,
+.filter-pills button:hover,
+.category-bar button:hover,
+.brand-bar button:hover,
+.category-pill:hover,
+.brand-pill:hover,
+.filter-pill:hover,
+.category-pills a:hover,
+.categories-list a:hover,
+.brand-pills a:hover,
+.brands-list a:hover {
   border-color: var(--border-glow);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(37, 99, 235, 0.22);
+}
+
+/* Active / Selected Category & Brand Pill */
+.brand-filters button.active,
+.filter-bar button.active,
+.brands-list button.active,
+.categories-list button.active,
+.category-pills button.active,
+.brand-pills button.active,
+.filter-pills button.active,
+.category-bar button.active,
+.brand-bar button.active,
+.category-pill.active,
+.brand-pill.active,
+.filter-pill.active,
+.category-pills a.active,
+.categories-list a.active,
+.brand-pills a.active,
+.brands-list a.active,
+.brand-filters button[aria-pressed="true"],
+.filter-bar button[aria-pressed="true"],
+.brands-list button[aria-pressed="true"],
+.categories-list button[aria-pressed="true"],
+.category-pills button[aria-pressed="true"],
+.category-bar button[aria-pressed="true"],
+.brand-bar button[aria-pressed="true"] {
+  border-color: transparent;
   background: linear-gradient(135deg, var(--accent), var(--accent-cyan));
   color: #ffffff;
-  transform: translateY(-1px);
+  box-shadow: 0 10px 26px rgba(37, 99, 235, 0.36);
 }
 
 /* ================= PRODUCT CARDS GRID ================= */
@@ -310,7 +376,7 @@ section > p {
   position: relative;
   display: block;
   width: 100%;
-  height: 220px;
+  height: 192px;
   overflow: hidden;
   background: rgba(15, 23, 42, 0.06);
 }
@@ -338,7 +404,7 @@ section > p {
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: #ffffff;
-  background: rgba(15, 23, 42, 0.75);
+  background: rgba(15, 23, 42, 0.76);
   backdrop-filter: blur(10px);
   border: 1px solid rgba(255, 255, 255, 0.16);
 }
@@ -347,8 +413,8 @@ section > p {
   display: flex;
   flex-direction: column;
   flex: 1;
-  padding: 18px;
-  gap: 10px;
+  padding: 16px;
+  gap: 8px;
 }
 
 .card-meta {
@@ -360,7 +426,7 @@ section > p {
 
 .card-brand {
   font-size: 0.76rem;
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--accent);
@@ -368,9 +434,9 @@ section > p {
 
 .card-stock {
   font-size: 0.74rem;
-  font-weight: 600;
+  font-weight: 700;
   color: #10b981;
-  background: rgba(16, 185, 129, 0.12);
+  background: rgba(16, 185, 129, 0.14);
   padding: 3px 9px;
   border-radius: 999px;
 }
@@ -403,12 +469,13 @@ section > p {
 
 .card-footer {
   margin-top: auto;
-  padding-top: 14px;
+  padding-top: 12px;
   border-top: 1px solid var(--border);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 8px;
+  flex-wrap: wrap;
 }
 
 .card-price-box {
@@ -425,7 +492,7 @@ section > p {
 }
 
 .card-price {
-  font-size: 1.24rem;
+  font-size: 1.18rem;
   font-weight: 800;
   color: var(--text);
 }
@@ -438,9 +505,9 @@ section > p {
 
 .card-details-btn {
   text-decoration: none;
-  padding: 8px 13px;
+  padding: 7px 12px;
   border-radius: 10px;
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   font-weight: 600;
   color: var(--text);
   background: rgba(148, 163, 184, 0.12);
@@ -450,9 +517,9 @@ section > p {
 .card-add-btn {
   appearance: none;
   border: none;
-  padding: 8px 14px;
+  padding: 7px 13px;
   border-radius: 10px;
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   font-weight: 700;
   color: #ffffff;
   background: linear-gradient(135deg, var(--accent), var(--accent-cyan));
