@@ -1,13 +1,11 @@
 "use client";
 
-import React, { useState, use } from "react";
+import React, { useState, use, Suspense } from "react";
 import Link from "next/link";
 import { products } from "@/data/products";
 import { useApp } from "@/context/AppContext";
 
-export const dynamic = "force-dynamic";
-
-export default function ProductDetailPage({ params }) {
+function ProductDetailContent({ params }) {
   const resolvedParams = use(params);
   const productId = resolvedParams?.id;
   const app = useApp() || {};
@@ -151,5 +149,21 @@ export default function ProductDetailPage({ params }) {
         </div>
       </section>
     </main>
+  );
+}
+
+export default function ProductDetailPage({ params }) {
+  return (
+    <Suspense
+      fallback={
+        <main className="container">
+          <div className="empty-box">
+            <p>Loading product details...</p>
+          </div>
+        </main>
+      }
+    >
+      <ProductDetailContent params={params} />
+    </Suspense>
   );
 }
